@@ -21,3 +21,7 @@ export const deleteEvent = async (id) => {
   const res = await axiosInstance.delete(`/events/${id}`);
   return res.data;
 };
+export const getMyEvents = async () => {
+  const res = await axiosInstance.get("/events/my");
+  return res.data;
+};

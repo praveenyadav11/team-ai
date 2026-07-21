@@ -1,50 +1,42 @@
 import { Link } from "react-router-dom";
 
 function EventCard({ event }) {
-  const daysLeft = Math.ceil(
-    (new Date(event.registrationDeadline) - new Date()) / (1000 * 60 * 60 * 24)
-  );
+  const daysLeft = Math.ceil((new Date(event.registrationDeadline) - new Date()) / 86400000);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-5 hover:shadow-md transition">
-      <div className="flex justify-between items-start mb-2">
-        <span className="bg-blue-50 text-blue-700 text-xs font-medium px-2 py-1 rounded-full">
+    <div className="group glass rounded-[24px] shadow-lg p-6 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5">
+      <div className="flex justify-between items-start mb-4">
+        <span className="bg-gradient-to-r from-[#6366F1]/10 to-[#8B5CF6]/10 text-[#6366F1] text-xs font-semibold px-3 py-1.5 rounded-full">
           {event.category}
         </span>
-        <span className="text-xs text-gray-500">{event.mode}</span>
+        {event.matchScore != null && (
+          <span className="text-xs font-bold bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] bg-clip-text text-transparent">
+            {Math.round(event.matchScore * 100)}% match
+          </span>
+        )}
       </div>
 
-      <h3 className="text-lg font-semibold text-gray-900 mb-1">{event.title}</h3>
-      <p className="text-sm text-gray-600 line-clamp-2 mb-3">{event.description}</p>
+      <h3 className="font-semibold text-gray-900 mb-1.5 group-hover:text-[#6366F1] transition-colors">{event.title}</h3>
+      <p className="text-sm text-gray-500 line-clamp-2 mb-4">{event.description}</p>
 
-      <div className="flex flex-wrap gap-2 mb-3">
+      <div className="flex flex-wrap gap-1.5 mb-4">
         {event.tags?.map((tag) => (
-          <span key={tag} className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">
-            {tag}
-          </span>
+          <span key={tag} className="bg-white/70 text-gray-500 text-xs px-2.5 py-1 rounded-full border border-gray-100">{tag}</span>
         ))}
       </div>
 
-      <div className="flex justify-between items-center text-xs text-gray-500 mb-3">
-        <span>Event: {new Date(event.eventDate).toLocaleDateString()}</span>
-        <span className={daysLeft <= 3 ? "text-red-500 font-medium" : ""}>
-          {daysLeft > 0 ? `${daysLeft} days left to register` : "Registration closed"}
+      <div className="flex justify-between items-center pt-4 border-t border-gray-100/70">
+        <span className={`text-xs font-medium ${daysLeft <= 3 ? "text-rose-500" : "text-gray-400"}`}>
+          {daysLeft > 0 ? `${daysLeft}d left` : "Closed"}
         </span>
-      </div>
-
-      <div className="flex justify-between items-center">
-        <span className="text-xs text-gray-400">Posted by {event.postedBy?.name}</span>
-        
-          <a href={event.applyLink}
-          target="_blank"
-          rel="noreferrer"
-          className="text-blue-600 text-sm font-medium"
-        >
+        <a href={event.applyLink} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#6366F1] hover:text-[#8B5CF6] transition-colors">
           Apply →
         </a>
       </div>
     </div>
   );
 }
+
+
 
 export default EventCard;

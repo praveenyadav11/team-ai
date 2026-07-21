@@ -7,6 +7,8 @@ const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const teamRoutes = require("./routes/teamRoutes");
+const recommendationRoutes = require("./routes/recommendationRoutes");
+
 
 
 const {
@@ -40,7 +42,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/teams", teamRoutes);
-
+app.use("/api/recommendations", recommendationRoutes);
 
 
 app.use(notFound);

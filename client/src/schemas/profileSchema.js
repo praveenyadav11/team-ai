@@ -3,7 +3,7 @@ import {
 } from "zod";
 
 export const profileSchema = z.object({
-  bio: z.string().max(300, "Bio must be under 300 characters").optional(),
+  bio: z.string().max(600, "Bio must be under 600 characters").optional(),
   college: z.string().min(2, "College name is required"),
   year: z.enum(["1st Year", "2nd Year", "3rd Year", "4th Year", "Graduated"], {
     errorMap: () => ({

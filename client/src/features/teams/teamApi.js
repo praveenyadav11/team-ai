@@ -53,3 +53,12 @@ export const deleteTeam = async (id) => {
   const res = await axiosInstance.delete(`/teams/${id}`);
   return res.data;
 };
+
+export const getTeamCompatibility = async (id) => {
+  const res = await axiosInstance.get(`/teams/${id}/compatibility`);
+  return res.data;
+};
+export const getMyTeams = async () => {
+  const res = await axiosInstance.get("/teams/my");
+  return res.data;
+};

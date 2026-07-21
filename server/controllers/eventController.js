@@ -134,10 +134,27 @@ const deleteEvent = async (req, res) => {
     });
   }
 };
+// @desc    Get events posted by the logged-in user
+// @route   GET /api/events/my
+const getMyEvents = async (req, res) => {
+  try {
+    const events = await Event.find({
+      postedBy: req.user._id
+    }).sort({
+      createdAt: -1
+    });
+    res.status(200).json(events);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    });
+  }
+};
 
 module.exports = {
   createEvent,
   getEvents,
   getEventById,
-  deleteEvent
+  deleteEvent,
+  getMyEvents
 };

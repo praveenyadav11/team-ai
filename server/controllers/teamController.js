@@ -1,4 +1,8 @@
 const Team = require("../models/Team");
+const Profile = require("../models/Profile");
+const {
+  getCompatibilityScore
+} = require("../services/aiService");
 
 // @desc    Create a new team
 // @route   POST /api/teams
@@ -312,6 +316,74 @@ const deleteTeam = async (req, res) => {
   }
 };
 
+
+
+
+
+
+// @desc    Get AI compatibility score between logged-in student and a team
+// @route   GET /api/teams/:id/compatibility
+const getTeamCompatibility = async (req, res) => {
+  try {
+    const profile = await Profile.findOne({
+      user: req.user._id
+    });
+    if (!profile) {
+      return res.status(404).json({
+        message: "Complete your profile first"
+      });
+    }
+
+    const team = await Team.findById(req.params.id);
+    if (!team) {
+      return res.status(404).json({
+        message: "Team not found"
+      });
+    }
+
+    const score = await getCompatibilityScore(profile.skills, team.requiredSkills);
+
+    res.status(200).json({
+      score
+    });
+  } catch (error) {
+    if (error.code === "ECONNREFUSED" || error.code === "ECONNABORTED") {
+      return res.status(503).json({
+        message: "AI service is unavailable"
+      });
+    }
+    res.status(500).json({
+      message: error.message
+    });
+  }
+};
+
+// @desc    Get teams where the logged-in user is leader or member
+// @route   GET /api/teams/my
+const getMyTeams = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const teams = await Team.find({
+        $or: [{
+          leader: userId
+        }, {
+          "members.user": userId
+        }],
+      })
+      .populate("leader", "name")
+      .populate("members.user", "name")
+      .sort({
+        createdAt: -1
+      });
+
+    res.status(200).json(teams);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    });
+  }
+};
 module.exports = {
   createTeam,
   getTeams,
@@ -322,4 +394,7 @@ module.exports = {
   removeMember,
   leaveTeam,
   deleteTeam,
+  getTeamCompatibility,
+  getMyTeams
+
 };
